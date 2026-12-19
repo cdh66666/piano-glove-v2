@@ -1,0 +1,10 @@
+*.step -text
+*.stl -text
+*.zip -text
+*.png -text
+*.jpg -text
+*.pdf -text
+*.xlsx -text
+*.gz -text
+*.obj -text
+*.dxf -text
