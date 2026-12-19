@@ -27,7 +27,7 @@ MAP = {
     "02_PianoGlove_5xSTS3032_Complete_STL.zip": "02_手套本体/PianoGlove_5xSTS3032_Complete_STL.zip",
     "02_hand_exo_orig4_print_pack.zip": "02_手套本体/hand_exo_orig4_print_pack.zip",
     "02_hand_exo_thumb_cad_ref.zip": "02_手套本体/hand_exo_thumb_cad_ref.zip",
-    "04_PianoGlove_v2_3D预览.zip": "04_3D预览/PianoGlove_v2_3D预览.zip",
+    "04_PianoGlove_v2_3D.zip": "04_3D预览/PianoGlove_v2_3D预览.zip",
     "06_right_hand_forearm_mm.obj": "06_通用成人右手参考模型/right_hand_forearm_mm.obj",
     "06_right_hand_forearm_mm.stl": "06_通用成人右手参考模型/right_hand_forearm_mm.stl",
     "99_Glove3032-v2.zip": "99_历史版本/Glove3032-v2.zip",

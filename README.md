@@ -25,7 +25,7 @@
 | `01_假手与总装/` | `Mount9.zip`（拇指侧架 STEP + 五指连杆 STL + 假手座）、`dummy_test_hand.stl`；InMoov 打印包在 Release |
 | `02_手套本体/` | 说明；五路直插全套 STL 打印包、四指打印包、拇指 CAD 参考在 Release |
 | `03_评审与物料/` | `review.json`、`report9.html`、`evidence.html`、`stress*.png`、审阅稿 PDF、物料 xlsx、`step/`（`Deck.step` 背板 v8、`ThumbMount.step` 拇指侧架 v9） |
-| `04_3D预览/` | 说明；离线 3D 预览数据在 Release `04_PianoGlove_v2_3D预览.zip` |
+| `04_3D预览/` | 说明；离线 3D 预览数据在 Release `04_PianoGlove_v2_3D.zip` |
 | `05_硬件与固件/` | 手套 IMU 固件/硬件说明（md + pdf） |
 | `06_通用成人右手参考模型/` | MakeHuman CC0 参考手：说明、尺寸校验、预览图、DXF、100 mm 校验件；OBJ/STL 在 Release |
 | `99_历史版本/` | 说明；`Glove3032-v2.zip`（12-16 早期五路试装）和 `V8-review.zip`（v8 背板归档）在 Release |
