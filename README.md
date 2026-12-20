@@ -15,13 +15,13 @@
 
 | 目的 | 文件包 | 内容 |
 |---|---|---|
-| 看动作 | `R7C-Viewer.zip` | 解压后双击 `R7C.html`，也可直接看短视频 |
-| 改结构 | `R7C-CAD.zip` | 139 件手套 STEP、154 件含假手 STEP、上板和底座 |
-| 打手套 | `R7C-Print.zip` | 三盘 3MF、对应 STL、销轴尺寸及安装说明 |
-| 做测试手 | `R6-Hand.zip` | 一体活动右手和关节试样，已有 R6 可跳过 |
-| 做桌面展示 | `R7C-Stand-Study.zip` | 小臂、旧版原盒、粘接与绑带试片、试切文件 |
+| 看动作 | [R7C-Viewer.zip](https://github.com/cdh66666/piano-glove-v2/releases/download/r7c-study/R7C-Viewer.zip) | 解压后双击 `R7C.html`，也可直接看短视频 |
+| 改结构 | [R7C-CAD.zip](https://github.com/cdh66666/piano-glove-v2/releases/download/r7c-study/R7C-CAD.zip) | 139 件手套 STEP、154 件含假手 STEP、上板和底座 |
+| 打手套 | [R7C-Print.zip](https://github.com/cdh66666/piano-glove-v2/releases/download/r7c-study/R7C-Print.zip) | 三盘 3MF、对应 STL、销轴尺寸及安装说明 |
+| 做测试手 | [R6-Hand.zip](https://github.com/cdh66666/piano-glove-v2/releases/download/r7c-study/R6-Hand.zip) | 一体活动右手和关节试样，已有 R6 可跳过 |
+| 做桌面展示 | [R7C-Stand-Study.zip](https://github.com/cdh66666/piano-glove-v2/releases/download/r7c-study/R7C-Stand-Study.zip) | 小臂、旧版原盒、粘接与绑带试片、试切文件 |
 
-大文件按包管理。[附件清单](assets.json)记录每包的大小和 SHA-256。[下载工具](tools/assets.py)支持从本地附件目录或 [GitHub Releases](https://github.com/cdh66666/piano-glove-v2/releases) 取单包。先用 `python tools/assets.py list` 查看清单。远端未发布时请用[本地导入方式](docs/维护.md)。`v2.0` 的附件对应旧版 v9，不用于本版装配。
+大文件按包管理。[附件清单](assets.json)记录每包的大小和 SHA-256。[下载工具](tools/assets.py)支持从本地附件目录或 [GitHub Releases](https://github.com/cdh66666/piano-glove-v2/releases/tag/r7c-study) 取单包。先用 `python tools/assets.py list` 查看清单，也可以[离线导入](docs/维护.md)。`v2.0` 的附件对应旧版 v9，不用于本版装配。
 
 ## 看清装配关系
 

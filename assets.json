@@ -13,13 +13,13 @@
     },
     "print": {
       "file": "R7C-Print.zip",
-      "bytes": 16673211,
-      "sha256": "4807330664e580cee6d987ad1af59551c0bb29697fdc35490042352fb24eace2"
+      "bytes": 19123983,
+      "sha256": "5e74e0ba0160672c7006d478147b655f09d5bccbee683844df59cb4d134e9d9d"
     },
     "hand": {
       "file": "R6-Hand.zip",
-      "bytes": 3635232,
-      "sha256": "9898da88335549b48e3793f2219778ca2b1f6348e9a9495c08661ff4cd98d117"
+      "bytes": 11398761,
+      "sha256": "6b0b789268ec426a30d15ffd87f19f79559cdfedd154479aebbd49dcd35d46b7"
     },
     "stand": {
       "file": "R7C-Stand-Study.zip",
