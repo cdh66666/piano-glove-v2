@@ -8,3 +8,5 @@
 *.gz -text
 *.obj -text
 *.dxf -text
+*.webp binary
+04_*/五指轮奏.html binary

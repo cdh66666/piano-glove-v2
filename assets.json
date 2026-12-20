@@ -1,0 +1,30 @@
+{
+  "tag": "r7c-study",
+  "files": {
+    "viewer": {
+      "file": "R7C-Viewer.zip",
+      "bytes": 13186966,
+      "sha256": "17b36a9a5d13611df84fcfcf5a93aba148e12d001cbb70c8efbf69445b7cee6b"
+    },
+    "cad": {
+      "file": "R7C-CAD.zip",
+      "bytes": 5477730,
+      "sha256": "8f92f9774ec73d32d8ae8b6a1ea7ed44d2e030a7c0cf3a407f9a03475de7b321"
+    },
+    "print": {
+      "file": "R7C-Print.zip",
+      "bytes": 16673211,
+      "sha256": "4807330664e580cee6d987ad1af59551c0bb29697fdc35490042352fb24eace2"
+    },
+    "hand": {
+      "file": "R6-Hand.zip",
+      "bytes": 3635232,
+      "sha256": "9898da88335549b48e3793f2219778ca2b1f6348e9a9495c08661ff4cd98d117"
+    },
+    "stand": {
+      "file": "R7C-Stand-Study.zip",
+      "bytes": 10366487,
+      "sha256": "dbeeeb8710be66bae3e1d9c904ee3ad9fbccab41c3786e6af7e22b1db0a870a5"
+    }
+  }
+}

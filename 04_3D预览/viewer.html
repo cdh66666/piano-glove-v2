@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钢琴手套 R7C · 五指运动与展示座</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;color:#243e52;background:#edf2f4;font:14px/1.5 "Microsoft YaHei",sans-serif}
+header,footer{background:#fff;padding:13px 18px;display:grid;gap:9px}nav,.row,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.bar{justify-content:space-between}h1{margin:0;font-size:18px}b{color:#087766}small{color:#526979;font-size:12px}
+button,select{background:#fff;border:1px solid #d2dfe3;border-radius:7px;color:inherit;font:inherit;padding:5px 11px;cursor:pointer}
+button:hover,button.on,#play{background:#086b62;border-color:#086b62;color:#fff}
+button:disabled{opacity:.45}button:focus-visible,select:focus-visible{outline:3px solid #eeaa51}
+main{flex:1;position:relative;min-height:160px;background:radial-gradient(ellipse at 52% 40%,#fff,#e7eef1)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+#count,#hint{pointer-events:none;position:absolute;left:18px;right:18px;color:#476073;font-size:12px}
+#count{bottom:9px}#hint{top:9px;color:#804d15}
+#pick{max-width:210px}input{min-width:95px;flex:1;accent-color:#148477}#gauge{font-variant-numeric:tabular-nums;min-width:90px;text-align:right}
+.digits{display:flex;gap:8px;align-items:center}.digits span{width:32px;text-align:center;font-size:12px}
+.digits i{margin-top:3px;display:block;height:4px;border-radius:3px;background:linear-gradient(to right,#129d84 var(--p),#e4ebee var(--p))}
+@media(max-width:720px){header,footer{padding:8px 10px;gap:6px}button,select{padding:4px 7px;font-size:13px}.bar small{display:none}h1{font-size:16px}#pick{max-width:130px}#hint,#count{left:10px}#gauge{min-width:65px}.digits{gap:2px}.digits span{width:22px}}
+</style>
+<header>
+  <div class="bar"><h1>钢琴手套　<b>R7C</b></h1><small>五路直插　/　分体上板　/　R6 右手</small><div class="digits" id="bars"></div></div>
+  <nav id="views"></nav>
+</header>
+<main><canvas></canvas><div id="hint"></div><div id="count">载入装配数据…</div></main>
+<footer>
+ <div class="row">
+  <button id="play">暂停</button><select id="mode" aria-label="动作"><option value="seq">五指轮奏</option><option value="all">五指同步</option></select>
+  <select id="speed" aria-label="速度"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>正常</option><option value="1.6">快放</option></select>
+  <input id="time" type="range" min="0" max="1000" value="0" aria-label="动作进度"><output id="gauge"></output><button id="zero">抬起</button><button id="press">按下</button>
+ </div>
+ <div class="row"><select id="pick" aria-label="零件"></select><button id="focus">聚焦</button><button id="only">隔离</button><button id="hide">隐藏</button><button id="undo">撤销隐藏</button><button id="all">全部恢复</button></div>
+ <small>左键翻转 · 右键平移 · 滚轮缩放 · 单击选件　｜　预设 9 mm 行程，独立测试键随动。仅作几何演示，未驱动实物。</small>
+</footer>
+<script type="module">
+const $=id=>document.getElementById(id)
+async function decode(bytes){
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+}
+async function resource(name){
+ if(window.offline)return Uint8Array.from(atob(window.offline[name]),ch=>ch.charCodeAt(0))
+ const r=await fetch(name)
+ if(!r.ok)throw Error(name)
+ return new Uint8Array(await r.arrayBuffer())
+}
+async function start(){
+ const T=await import(window.threeURL||'./three.module.js')
+ const V=(...a)=>new T.Vector3(...a),can=document.querySelector('canvas'),r=new T.WebGLRenderer({canvas:can,antialias:true,alpha:true}),s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,3000),center=V(),p=$('pick'),ms=[],hist=[],keys={},bars={}
+ const digits={T:'拇指',I:'食指',M:'中指',R:'无名指',L:'小指'},order=Object.keys(digits)
+ const names={P:'掌体',Spine:'手背底座',Plate:'四路舵机上板',Pad0:'腕侧软贴',Pad1:'掌侧软贴',BandA:'腕带',BandB:'掌带',Forearm:'小臂展示座',Body:'旧版主控盒壳体',Lid:'旧版主控盒盖',Strap:'主控盒绑带示意',Liner:'前软垫',PadRear:'后软垫'}
+ const suffix={1:'近节',2:'中节',3:'末节',servo:'舵机',d0:'舵臂',d1:'球头拉杆',e0:'摇臂',e1:'折杆 A',e2:'直杆',e3:'折杆 B',e4:'弧杆',e5:'近套',e6:'远套',SocketA:'主动端球窝',SocketB:'从动端球窝',StudA:'主动端球柱',StudB:'从动端球柱',Cap:'舵盘螺钉',NutB:'锁母'}
+ function label(k){
+   return names[k]||(k.startsWith('DeckBolt')?'上板沉头螺丝':(digits[k[0]]||'')+({T2:'末节',Te6:'指套'}[k]||suffix[k.slice(1)]||(k.includes('_pin_')?'销轴':k.includes('_fix')?'安装螺丝':'')))
+ }
+ let tracks,playing=true,phase=0,view='',hold=null,last=0,request=0,low=false
+ s.add(new T.HemisphereLight(0xffffff,0xd2dce1,1.64))
+ for(const [x,y,z,w] of [[-3,1,5,2.1],[3,2,1,1.05],[-1,-3,-3,.8]]){
+   const l=new T.DirectionalLight(0xfffaf2,w);l.position.set(x,y,z);s.add(l)
+ }
+ async function load(level){
+   const data=new Uint8Array(await decode(await resource('motion-'+level+'.gz')))
+   const end=data.indexOf(10),[idx,poses]=JSON.parse(new TextDecoder().decode(data.subarray(0,end)))
+   tracks=poses
+   const buf=data.buffer.slice(end+1)
+   let off=0
+   for(const [k,g,color,n,m,t] of idx){
+     const geo=new T.BufferGeometry(),coords=Float32Array.from(new Int16Array(buf,off,n),x=>x/100);off+=n*2
+     geo.setAttribute('position',new T.BufferAttribute(coords,3))
+     geo.setIndex(new T.BufferAttribute(new Uint16Array(buf,off,m),1));off+=m*2;geo.computeVertexNormals()
+     let obj=ms.find(o=>o.name===k)
+     if(!obj){
+       obj=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.59,side:T.DoubleSide}))
+       obj.name=k;obj.userData={g,t};ms.push(obj);s.add(obj);p.add(new Option(label(k)+' · '+k,k))
+     }
+     obj.userData[level]=geo
+   }
+   if(buf.byteLength!==off)throw Error('数据长度不符')
+ }
+ await load('lite')
+ for(const [i,f] of order.entries()){
+   $('mode').add(new Option(digits[f]+'单动',f))
+   const bar=document.createElement('span');bar.textContent=digits[f][0];bars[f]=document.createElement('i');bar.append(bars[f]);$('bars').append(bar)
+   const key=keys[f]=new T.Mesh(new T.BoxGeometry(21,101,9),new T.MeshStandardMaterial({color:0xffffff}))
+   key.position.set([-88,-52,-13,23,52][i],f==='T'?92:146,-58.5)
+   const rim=new T.Mesh(new T.BoxGeometry(21.2,101.2,1.8),new T.MeshStandardMaterial({color:0x47606a}))
+   rim.position.z=-4.5;key.add(rim)
+   s.add(key)
+ }
+ const qa=new T.Quaternion(),qb=new T.Quaternion(),mode=$('mode')
+ function pose(progress,manual=false){
+   let bend={},peak=0,active=''
+   for(const [i,f] of order.entries()){
+     const u=mode.value==='seq'?progress*5-i:progress
+     const value=(mode.value.length===1&&mode.value!==f)?0:manual?progress:u<0||u>1?0:Math.sin(Math.PI*u)**2
+     bend[f]=value*100
+     if(value>peak){peak=value;active=digits[f][0]}
+     bars[f].style.setProperty('--p',bend[f]+'%')
+     keys[f].position.z=(f==='T'?-59.23:-58.76)-9*value
+     keys[f].material.color.set(0xfdfaf2).lerp(new T.Color(0x52cfb1),value)
+   }
+   for(const obj of ms){
+     const t=obj.userData.t
+     if(!t)continue
+     const a=bend[t[0]],i=Math.floor(a),x=tracks[t][i],y=tracks[t][Math.min(i+1,100)]
+     obj.position.set(...x.slice(0,3)).lerp(V(...y.slice(0,3)),a-i)
+     obj.quaternion.copy(qa.fromArray(x,3).slerp(qb.fromArray(y,3),a-i))
+   }
+   $('time').value=Math.round(progress*1000)
+   $('gauge').textContent=(mode.value==='all'?'齐':active)+' '+(9*peak).toFixed(1)+' mm'
+ }
+ function draw(){r.render(s,c)}
+ function quality(){
+   const moving=!!hold||playing
+   low=moving
+   for(const o of ms)o.geometry=moving?o.userData.lite:o.userData.fine||o.userData.lite
+   r.setPixelRatio(moving?Math.min(1,1080/Math.max(1,can.clientWidth,can.clientHeight)):Math.min(1.75,devicePixelRatio))
+ }
+ let w0=0,h0=0
+ function resize(){
+   const w=can.clientWidth,h=can.clientHeight
+   if(w0&&h0&&w&&h)c.zoom*=Math.min(w/w0,h/h0)
+   w0=w;h0=h
+   r.setSize(w,h,false);Object.assign(c,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});c.updateProjectionMatrix();draw()
+ }
+ function fit(objs,dir,up=V(0,0,1),framing=null){
+   const b=new T.Box3();objs.forEach(o=>b.expandByObject(o))
+   if(framing)b.copy(framing)
+   if(b.isEmpty())return
+   b.getCenter(center);c.up.copy(up);c.position.copy(center).addScaledVector(dir.normalize(),700);c.zoom=1;c.lookAt(center);c.updateMatrixWorld()
+   const v=b.applyMatrix4(c.matrixWorldInverse).getSize(V())
+   c.zoom=.86*Math.min(can.clientWidth/v.x,can.clientHeight/v.y);c.updateProjectionMatrix();draw()
+ }
+ function tick(now){
+   if(playing&&!document.hidden){
+     if(last)phase=(phase+Math.min(.1,(now-last)/1000)*Number($('speed').value)/(mode.value==='seq'?5.4:2.3))%1
+     pose(phase);draw()
+   }
+   last=now
+   if(playing)request=requestAnimationFrame(tick)
+ }
+ function play(value){
+   cancelAnimationFrame(request);playing=value;last=0;$('play').textContent=value?'暂停':'播放';quality();draw()
+   if(value)request=requestAnimationFrame(tick)
+ }
+ function update(){
+   const n=ms.filter(o=>!o.visible).length
+   $('all').textContent='全部恢复 '+n;$('undo').disabled=!hist.length
+   $('count').textContent=(ms.length-n)+' 件可见　'+(view==='轮奏'?'金色为拉杆 · 蓝色为指套':'')
+   $('hint').textContent=ms.some(o=>o.userData.g==='Stand'&&o.visible)?'小臂为粘接展示方案 · 旧盒壳盖原尺寸 · 软垫与穿带示意':order.map(f=>digits[f]).includes(view)?'单指传动 · 隐藏相邻指及底座':''
+   draw()
+ }
+ function show(fn){
+   hist.push([ms.map(o=>o.visible),order.map(f=>keys[f].visible)])
+   if(hist.length>60)hist.shift()
+   ms.forEach(o=>o.visible=fn(o));order.forEach(f=>keys[f].visible=false);update()
+ }
+ const hand=o=>o.userData.g!=='Stand',stand=o=>!hand(o),mount=o=>o.userData.g==='Mount'
+ const controls=[
+   ['轮奏',[-1,.45,.46],hand],['手背',[0,.01,1],hand],['侧面',[-1,.01,.05],hand],
+   ['展示座',[-.54,.26,1],()=>true],['粘接面',[1,.32,.57],o=>['Forearm','P','BandA','Spine'].includes(o.name)],
+   ['主控盒',[.85,-.3,1],stand],['上板固定',[-.55,-1,1.15],o=>['Plate','Spine'].includes(o.name)||o.name.startsWith('DeckBolt')],
+   ['去假手',[.7,1,.9],o=>hand(o)&&o.userData.g!=='Hand'],['指套',[-1,.43,.55],o=>['Ie5','Ie6'].includes(o.name)],
+   ...order.map(f=>[digits[f],[-1,.07,.15],o=>o.userData.g===f||o.userData.g==='Hand'&&o.name[0]===f])]
+ for(const [title,vec,fn] of controls){
+   const b=document.createElement('button');b.textContent=title
+   b.onclick=()=>{
+     view=title;show(fn);for(const a of $('views').children)a.classList.toggle('on',a===b)
+     const single=order.find(f=>digits[f]===view)
+     mode.value=single||(view==='指套'?'I':'seq');phase=0;pose(phase)
+     if(['侧面','轮奏'].includes(title)||single)order.forEach(f=>keys[f].visible=!single||f===single)
+     const dir=V(...vec),up=title==='展示座'||title==='主控盒'||title==='粘接面'?V(0,1,0):V(0,0,1)
+     const visible=ms.filter(o=>o.visible)
+     if(single||view==='侧面'||view==='轮奏')visible.push(...Object.values(keys).filter(o=>o.visible))
+     const windowBox=view==='粘接面'?new T.Box3(V(-68,-44,-57),V(50,50,17)):null
+     fit(visible,dir,up,windowBox)
+     if(single||view==='侧面'||view==='轮奏'){c.zoom*=.96;c.updateProjectionMatrix()}
+     if(['上板固定','粘接面','主控盒'].includes(title))play(false)
+     else play(true)
+     p.value=ms.find(o=>o.visible&&(o.name==='Spine'||o.name==='Body'))?.name||ms.find(o=>o.visible).name
+     ms.forEach(o=>o.material.emissive.setHex(0));update()
+   }
+   $('views').append(b)
+ }
+ const chosen=()=>ms.find(o=>o.name===p.value),dir=()=>c.position.clone().sub(center)
+ function select(){ms.forEach(o=>o.material.emissive.setHex(o===chosen()?0x613407:0));draw()}
+ p.onchange=select
+ $('focus').onclick=()=>{chosen().visible=true;fit([chosen()],dir(),c.up.clone());select();update()}
+ $('only').onclick=()=>{show(o=>o===chosen());fit([chosen()],dir(),c.up.clone())}
+ $('hide').onclick=()=>show(o=>o.visible&&o!==chosen())
+ $('undo').onclick=()=>{const a=hist.pop();if(a){ms.forEach((o,i)=>o.visible=a[0][i]);order.forEach((f,i)=>keys[f].visible=a[1][i])}update()}
+ $('all').onclick=()=>show(()=>true)
+ $('play').onclick=()=>play(!playing)
+ $('time').oninput=e=>{play(false);phase=Number(e.target.value)/1000;pose(phase);draw()}
+ $('zero').onclick=()=>{play(false);phase=0;pose(0);draw()}
+ $('press').onclick=()=>{play(false);if(mode.value==='seq')mode.value='all';phase=.5;pose(.5);draw()}
+ mode.onchange=()=>{
+   const next=mode.value
+   if(order.map(f=>digits[f]).includes(view)||['上板固定','粘接面','主控盒','指套'].includes(view)){
+     const label=digits[next]||'轮奏'
+     Array.from($('views').children).find(b=>b.textContent===label).click()
+     mode.value=next
+   }
+   phase=0;pose(0);play(true)
+ }
+ can.oncontextmenu=e=>e.preventDefault()
+ function stop(){if(!hold)return;hold=null;can.style.cursor='grab';quality();draw()}
+ can.onpointerdown=e=>{
+   if(hold)return;e.preventDefault();can.setPointerCapture(e.pointerId)
+   hold={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,pan:e.button!==0||e.shiftKey};can.style.cursor=hold.pan?'move':'grabbing'
+ }
+ function move(e){
+   if(!hold||hold.id!==e.pointerId)return
+   let dx=e.clientX-hold.x,dy=e.clientY-hold.y
+   if(!hold.moved&&Math.hypot(dx,dy)<3)return
+   if(!hold.moved&&!low)quality()
+   hold.moved=true;hold.x=e.clientX;hold.y=e.clientY
+   if(hold.pan){
+     const v=V(-dx,dy,0).applyQuaternion(c.quaternion).divideScalar(c.zoom);center.add(v);c.position.add(v)
+   }else{
+     const speed=Math.PI/Math.max(255,Math.min(490,can.clientWidth*.62))
+     c.quaternion.multiply(new T.Quaternion().setFromEuler(new T.Euler(-dy*speed,-dx*speed,0,'YXZ'))).normalize()
+     c.position.copy(center).add(V(0,0,700).applyQuaternion(c.quaternion));c.up.copy(V(0,1,0).applyQuaternion(c.quaternion))
+   }
+   if(!playing)draw()
+ }
+ can.onpointermove=move
+ can.onpointerup=e=>{
+   if(!hold||e.pointerId!==hold.id)return;move(e)
+   const click=!hold.moved&&!hold.pan;stop();if(!click)return
+   const b=can.getBoundingClientRect(),ray=new T.Raycaster()
+   ray.setFromCamera({x:2*(e.clientX-b.x)/b.width-1,y:1-2*(e.clientY-b.y)/b.height},c)
+   const hit=ray.intersectObjects(ms.filter(o=>o.visible))[0]
+   if(hit){p.value=hit.object.name;select()}
+ }
+ can.onpointercancel=can.onlostpointercapture=window.onblur=stop
+ can.addEventListener('wheel',e=>{
+   e.preventDefault();const b=can.getBoundingClientRect(),z=c.zoom
+   c.zoom=Math.max(.1,Math.min(170,z*Math.exp(-Math.sign(e.deltaY)*.14)))
+   const a=V(e.clientX-b.left-b.width/2,b.height/2-e.clientY+b.top,0).applyQuaternion(c.quaternion).multiplyScalar(1/z-1/c.zoom)
+   c.position.add(a);center.add(a);c.updateProjectionMatrix();draw()
+ },{passive:false})
+ new ResizeObserver(resize).observe(can.parentNode);resize();$('views').firstChild.click()
+ if(!window.offline||window.offline['motion-fine.gz']){await load('fine');quality();draw()}
+}
+start().catch(e=>{$('count').textContent='载入失败，请打开离线包中的 R7C.html。'+e.message;console.error(e)})
+</script>
+</html>

@@ -1,56 +1,39 @@
-# 钢琴手套 · 五路直插版（2026-12）
+# 钢琴手套 · 五路直插 R7C
 
-> **新一代「五路直插」手套 + 可打印假手（测试用）**。和旧版「钢琴手套 Piano Glove」是两套不同结构，**分仓库存放**：
-> 旧版（v2.6 旧结构，2026-11 及以前）在 <https://github.com/cdh66666/piano-glove> ；
-> 本仓库只放 2026-12 起的五路直插版，不混放旧版资料。
+五台 STS3032-C001 分别驱动右手五指。四指用五根连杆带动近、远两个指套，拇指用球头杆直连斜耳。先在可动假手上检查按下、抬起和卡滞。
 
-- **在线 3D 预览 + 评审**：<https://raft.donghao.diy/artifacts/EgozVuc1DhhnvCekQJCqTb>
-- **审阅稿（结构 + 物料表 + 图）**：<https://raft.donghao.diy/artifacts/F6EdAMEXmEQjXLha4umRmQ>
-- **状态**：v9 审阅版——几何、仿真和切片结果；**未做实物打印、未穿戴、未通电验证，不是放行制造稿**。
-- **先读**：[`00_请先读.md`](00_请先读.md)（当前进展、目录、建议阅读顺序）。
+| 五指轮奏 | 桌面展示方案 |
+|:---:|:---:|
+| ![R7C 五指依次按动独立测试键](docs/img/play.webp) | ![粘接式小臂、原主控盒和手套](docs/img/stand.webp) |
+| [轻量三维演示](04_3D预览/五指轮奏.html) · 下载后双击 | [看掌根、绑带和盒底怎么配合](docs/展示座.md) |
 
-| | |
-|---|---|
-| 结构 | 5 颗飞特 STS3032-C001 舵机**五路直插**（四指各 1 + 拇指 1 舵机带两节五连杆） |
-| 假手 | InMoov 右手可动假手（11 盘 PLA）+ 拇指避让替换盘 01B；通用成人右手尺寸（MakeHuman CC0 参考） |
-| 单位 | 所有 STL/STEP 均为 **mm**、右手 |
-| 本仓库本体 | 文档、评审数据、原生 STEP、小型件（约 3.4 MB） |
-| 大文件 | 全部放在本仓库 **Releases → `v2.0`**（约 70 MB）：打印 STL 包、3D 预览数据、参考模型、历史版本 |
+**进度**　R6 一体假手已实打，手指可被动活动。R7C 已分三盘切片，整机仍在试装阶段。图中的 9 mm 按键行程来自几何轨迹，回程、带载和五路通电待测。
 
-## 目录（git 树内的小文件）
+## 先选需要的文件
 
-| 路径 | 内容 |
-|---|---|
-| `00_请先读.md` | 交接说明：进展、目录、给本地 ChatGPT / 助手的阅读顺序 |
-| `01_假手与总装/` | `Mount9.zip`（拇指侧架 STEP + 五指连杆 STL + 假手座）、`dummy_test_hand.stl`；InMoov 打印包在 Release |
-| `02_手套本体/` | 说明；五路直插全套 STL 打印包、四指打印包、拇指 CAD 参考在 Release |
-| `03_评审与物料/` | `review.json`、`report9.html`、`evidence.html`、`stress*.png`、审阅稿 PDF、物料 xlsx、`step/`（`Deck.step` 背板 v8、`ThumbMount.step` 拇指侧架 v9） |
-| `04_3D预览/` | 说明；离线 3D 预览数据在 Release `04_PianoGlove_v2_3D.zip` |
-| `05_硬件与固件/` | 手套 IMU 固件/硬件说明（md + pdf） |
-| `06_通用成人右手参考模型/` | MakeHuman CC0 参考手：说明、尺寸校验、预览图、DXF、100 mm 校验件；OBJ/STL 在 Release |
-| `99_历史版本/` | 说明；`Glove3032-v2.zip`（12-16 早期五路试装）和 `V8-review.zip`（v8 背板归档）在 Release |
-| `tools/fetch_release_assets.py` | 一键把 Release `v2.0` 的大文件下载回本目录对应位置 |
+只看手套运动时，克隆后直接双击 `04_3D预览/五指轮奏.html`。这个轻量版可以离线播放。需要展示座或高精度分件时，再按[预览说明](04_3D预览/README.md)取完整版。
 
-## 下载大文件
+| 目的 | 文件包 | 内容 |
+|---|---|---|
+| 看动作 | `R7C-Viewer.zip` | 解压后双击 `R7C.html`，也可直接看短视频 |
+| 改结构 | `R7C-CAD.zip` | 139 件手套 STEP、154 件含假手 STEP、上板和底座 |
+| 打手套 | `R7C-Print.zip` | 三盘 3MF、对应 STL、销轴尺寸及安装说明 |
+| 做测试手 | `R6-Hand.zip` | 一体活动右手和关节试样，已有 R6 可跳过 |
+| 做桌面展示 | `R7C-Stand-Study.zip` | 小臂、旧版原盒、粘接与绑带试片、试切文件 |
 
-浏览器：打开本仓库 **Releases → `v2.0`**，逐个点附件下载。
-命令行（把大文件放回对应目录）：
+大文件按包管理。[附件清单](assets.json)记录每包的大小和 SHA-256。[下载工具](tools/assets.py)支持从本地附件目录或 [GitHub Releases](https://github.com/cdh66666/piano-glove-v2/releases) 取单包。先用 `python tools/assets.py list` 查看清单。远端未发布时请用[本地导入方式](docs/维护.md)。`v2.0` 的附件对应旧版 v9，不用于本版装配。
 
-```bash
-python tools/fetch_release_assets.py
-```
+## 看清装配关系
 
-（脚本用 GitHub 公开 API 读取 Release 附件，不需要登录。）
+| 手背布置 | 上板固定 | 一体活动指套 |
+|:---:|:---:|:---:|
+| ![五路拉杆与五台舵机](docs/img/back.webp) | ![三颗沉头螺丝与可拆上板](docs/img/mount.webp) | ![指套锥轴](docs/img/cuff.webp) |
+| 四路竖装，拇指侧装 | 三颗 M3×12，从上往下装 | 两段同打，保留轴间隙 |
 
-## 给本地 ChatGPT / 助手的入口
+| 抬起 | 按下 |
+|:---:|:---:|
+| ![食指抬起](docs/img/index.webp) | ![食指按下](docs/img/index-down.webp) |
 
-1. 读 `00_请先读.md` + `03_评审与物料/五指钢琴手套审阅稿.pdf`（结构、物料、已有结论）；
-2. 看 `03_评审与物料/report9.html`、`evidence.html`、`review.json`（评审数据）；在线 3D 预览见上面的链接；
-3. 当前任务：**纯 3D 打印可动假手**（右手、通用男性尺寸）——`01_` 和 Release 里的 InMoov 包是现成参考件，`06_` 是尺寸参考；
-4. 手套结构打印件在 `02_`（Release）；改完模型请回到 Raft（#星猫diy）更新评审。
+单指图隐藏了底座和相邻手指，便于观察金色拉杆、绿色连杆和蓝色指套。五块白色测试键各自运动，间距按假手指尖布置。
 
-## 注意
-
-- 研发过程稿：侧架应力峰值未收敛，指套远端没有装配余量，假手与五指未联装验证；**先别强套、整套打印或上电**。
-- 没有 Fusion 原生 `.f3d/.f3z`，也没有完整五指的装配 STEP；原生 CAD 只有 `Deck.step`、`ThumbMount.step` 两份（其余为 STL，历史版本 zip 里有旧 STEP）。
-- InMoov 件沿用上游协议（见 zip 内 README）；MakeHuman 参考模型为 CC0。
+[打印与装配](docs/装配.md) · [尺寸和验证范围](docs/验证.md) · [资料导航与版本对应](00_请先读.md) · [旧版主控盒来源](https://github.com/cdh66666/piano-glove/releases/tag/v2.6)
