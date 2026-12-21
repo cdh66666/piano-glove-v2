@@ -25,6 +25,11 @@
       "file": "R7C-Stand-Study.zip",
       "bytes": 10366487,
       "sha256": "dbeeeb8710be66bae3e1d9c904ee3ad9fbccab41c3786e6af7e22b1db0a870a5"
+    },
+    "r7c_r7e": {
+      "file": "R7C-R7E-bundle-2026-12-21.zip",
+      "bytes": 67294722,
+      "sha256": "6dafc0abc4eac71fb49c1241ceae6011e035e639420206641a702984d3713592"
     }
   }
 }

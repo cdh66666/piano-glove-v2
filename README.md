@@ -2,6 +2,23 @@
 
 五台 STS3032-C001 分别驱动右手五指。四指用五根连杆带动近、远两个指套，拇指用球头杆直连斜耳。先在可动假手上检查按下、抬起和卡滞。
 
+## 当前结构迭代 R7C–R7E
+
+R7C 分体底座、活动指套和四排连杆，R7D 带线舵机导轨，以及 R7E 拇指快拆座已整理成一套可下载资料。完整包包含 Bambu 3MF、STEP/STL、安装图和三个可交互预览。现阶段仍需逐件打印并做实物试装。
+
+**下载完整包**　[R7C-R7E-bundle-2026-12-21.zip](https://github.com/cdh66666/piano-glove-v2/releases/download/r7c-study/R7C-R7E-bundle-2026-12-21.zip)
+文件大小和 SHA-256 见 [附件清单](assets.json)，也可运行 `python tools/assets.py get r7c_r7e` 下载并校验。
+
+| R7C 分体底座 | R7C 活动指套 | R7C 四排连杆 |
+|:---:|:---:|:---:|
+| ![R7C 分体底座](docs/img/01_R7C_Split.webp) | ![R7C 活动指套](docs/img/02_R7C_Cuffs.webp) | ![R7C 四排连杆](docs/img/03_R7C_Links.webp) |
+
+| R7D 线束导轨安装 | R7E 拇指快拆座安装 |
+|:---:|:---:|
+| ![R7D 线束导轨安装](docs/img/r7d_install.png) | ![R7E 拇指快拆座安装](docs/img/r7e_install.png) |
+
+详细分件、打印注意和验证边界见 [R7C–R7E 结构迭代记录](docs/R7C-R7E_迭代.md)。
+
 | 五指轮奏 | 桌面展示方案 |
 |:---:|:---:|
 | ![R7C 五指依次按动独立测试键](docs/img/play.webp) | ![粘接式小臂、原主控盒和手套](docs/img/stand.webp) |

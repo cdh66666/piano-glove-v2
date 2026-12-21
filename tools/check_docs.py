@@ -11,7 +11,7 @@ for doc in docs:
             continue
         assert (doc.parent/unquote(target.split('#')[0])).exists(),(doc,target)
 files=json.loads((root/'assets.json').read_text(encoding='utf8'))['files']
-assert set(files)=={'viewer','print','cad','hand','stand'}
+assert set(files)=={'viewer','print','cad','hand','stand','r7c_r7e'}
 for item in files.values():
     assert item['file'] in (root/'README.md').read_text(encoding='utf8')
     assert len(item['sha256'])==64 and item['bytes']>0
