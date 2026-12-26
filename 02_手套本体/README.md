@@ -1,20 +1,10 @@
-# 手套本体
+# 两套指套版本
 
-[R7C 三盘与装配](../docs/装配.md)使用独立上板、完整弧杆和原位打印指套。以下记录为 v9 历史资料。
+本项目保留两套可替换指套。小号版沿用原始小指套基线，大号版采用最新 D 版五指前环。假手、总装、舵机连杆、调试台和固件统一沿用最新 D 版。
 
-五路直插手套本体的打印件与 CAD 参考。**全部在 Releases → `v2.0`**（大文件不进 git 树）：
-
-| 附件 | 放回这里后文件名 | 说明 |
+| 版本 | 适用 | 入口 |
 |---|---|---|
-| `02_PianoGlove_5xSTS3032_Complete_STL.zip` | `PianoGlove_5xSTS3032_Complete_STL.zip` | 五路直插全套可切片 STL：原版四指指套+五连杆、4× STS3032 背板总成、1 舵机直插拇指、3D 打印 M3 替代拉杆（免买鱼眼）等，39 个 STL + 打印说明 md |
-| `02_hand_exo_orig4_print_pack.zip` | `hand_exo_orig4_print_pack.zip` | 五指外骨骼原版四指打印包 + 打印 BOM 清单，32 个 STL |
-| `02_hand_exo_thumb_cad_ref.zip` | `hand_exo_thumb_cad_ref.zip` | 拇指 CAD 参考（8 个 STL + 参考图 + HANDOFF_SPEC.md） |
+| 小号指套版 | 细手型原始指套基线 | [目录](小号指套版/) |
+| 大号 D 版 | 大手型、四指去台阶、保留孔轴 | [目录](大号D版/) |
 
-下载：`python tools/fetch_release_assets.py`。
-
-## 原生 STEP（在 `03_评审与物料/step/`）
-
-- `Deck.step`：v8 背板（本体）。
-- `ThumbMount.step`：v9 拇指侧架（与 `01_假手与总装/Mount9.zip` 内的是同一份）。
-
-v9 当时仅有上述两份 STEP。R7C 完整装配见 `R7C-CAD.zip`。
+动态示意和尺寸对照见 [D版五指联动动态示意.gif](../docs/evidence/D版五指联动动态示意.gif) 与 [小号与大号指套版本对照.png](../docs/evidence/小号与大号指套版本对照.png)。这些图用于版本选择和运动理解，不能替代实戴验收。
