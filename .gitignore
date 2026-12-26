@@ -20,3 +20,11 @@ __pycache__/
 /99_历史版本/*.zip
 
 /05_硬件与固件/五指调试台/firmware-r36-src/.pio/
+# local hardware/page validation captures
+/.pio-otadata.bin
+/.readhead.bin
+/FIVE_RANGE_HTML_GZ.html
+/SOFTWARE_HTML_GZ.html
+/five-range-current.html
+/five-range-current.js
+/five-range-extracted.html
